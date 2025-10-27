@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis - AI Powered</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="grain"></div>
+    
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">
+                <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+                    <circle cx="15" cy="15" r="14" stroke="currentColor" stroke-width="2"/>
+                    <path d="M10 15C10 15 12 12 15 12C18 12 20 15 20 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="11" cy="14" r="1.5" fill="currentColor"/>
+                    <circle cx="19" cy="14" r="1.5" fill="currentColor"/>
+                </svg>
+                <span>Sentiment AI</span>
+            </div>
+            <div class="nav-links">
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <h1 class="title">
+                <span class="title-line">Sentiment <span class="gradient-text">analysis.</span></span>
+            </h1>   
+            <p class="subtitle">Powered by advanced machine learning to detect emotions in text with precision and speed.</p>
+        </section>
+
+        <section class="analysis-card">
+            <div class="card-glow"></div>
+            <div class="card-content">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="textInput" 
+                        class="text-input" 
+                        placeholder="Type or paste your text here..."
+                        rows="6"
+                    ></textarea>
+                    <div class="char-count">
+                        <span id="charCount">0</span> characters
+                    </div>
+                </div>
+
+                <button id="analyzeBtn" class="analyze-btn">
+                    <span class="btn-content">
+                        <span class="btn-text">Analyze Sentiment</span>
+                        <svg class="btn-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 10H15M15 10L11 6M15 10L11 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <div class="btn-shine"></div>
+                </button>
+
+                <div id="loadingState" class="loading-state hidden">
+                    <div class="loading-spinner">
+                        <div class="spinner-ring"></div>
+                        <div class="spinner-ring"></div>
+                        <div class="spinner-ring"></div>
+                    </div>
+                    <p class="loading-text">Analyzing your text...</p>
+                </div>
+
+                <div id="resultCard" class="result-card hidden">
+                    <div class="result-header">
+                        <div class="result-icon" id="resultIcon">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2"/>
+                                <path id="emotionPath" d="" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="result-title">
+                            <h3 id="sentimentLabel">Joy</h3>
+                            <p id="sentimentSubtitle">Positive emotion detected</p>
+                        </div>
+                    </div>
+
+                    <div class="confidence-bar">
+                        <div class="confidence-label">
+                            <span>Confidence</span>
+                            <span id="confidenceValue">95%</span>
+                        </div>
+                        <div class="confidence-track">
+                            <div id="confidenceFill" class="confidence-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="result-text">
+                        <p id="analyzedText"></p>
+                    </div>
+
+                    <button id="newAnalysisBtn" class="secondary-btn">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                            <path d="M1 9C1 4.58172 4.58172 1 9 1C13.4183 1 17 4.58172 17 9C17 13.4183 13.4183 17 9 17C6.84 17 4.87 16.1 3.5 14.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M1 12L1 14.5L3.5 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        New Analysis
+                    </button>
+                </div>
+
+                <div id="errorCard" class="error-card hidden">
+                    <div class="error-icon">⚠️</div>
+                    <h3>Analysis Failed</h3>
+                    <p id="errorMessage">Something went wrong. Please try again.</p>
+                    <button id="retryBtn" class="secondary-btn">Try Again</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
